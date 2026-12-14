@@ -1,0 +1,75 @@
+{
+  "profiles": {
+    "managed": {
+      "input": "natural",
+      "template": "Create a single anime illustration of Cyrene (昔涟) from Honkai: Star Rail, an adult elven woman. Framing: {composition}. Outfit: {outfit}. Action: {pose}. Setting: {environment}. Expression: {expression}. Light: {lighting}. Keep her very long pastel pink hair, layered bangs, pointed ears, lavender-purple eyes with diamond-shaped pupils, white flowers and a silver leaf hairpin. Render crisp lashes and individual hair strands against a quieter background. Use fine linework, soft cel shading and reflected color in the fabric folds. Keep it one continuous scene without captions, logos, watermarks or split panels.",
+      "negative": null
+    },
+    "natural": {
+      "input": "natural",
+      "template": "{composition} of Cyrene from Honkai: Star Rail, an adult elf with very long pink hair, purple eyes and pointed ears. {outfit}. {pose}. {environment}. {expression}. {lighting}. A white flower and silver leaf hairpin frame her layered bangs. Her pupils are diamond-shaped. Fine anime linework, soft cel shading, a quiet backdrop and a single unlettered composition.",
+      "negative": null
+    },
+    "midjourney": {
+      "input": "tags",
+      "template": "Anime illustration of Cyrene, {composition}, {outfit}, {pose}, {environment}, very long pink hair, purple eyes with diamond-shaped pupils, pointed ears, white hair flower, silver leaf hairpin, {expression}, {lighting}, fine lines, soft cel shading --ar {ratio}",
+      "negative": null
+    },
+    "sdxl": {
+      "input": "tags",
+      "template": "Anime illustration of Cyrene, very long pink hair, violet eyes, pointed ears, white hair flower, {composition}, {outfit}, {pose}, {environment}, {expression}, {lighting}, diamond-shaped pupils, silver leaf hairpin, fine lines, soft cel shading",
+      "negative": "blurry, distorted face, extra limbs, malformed hands, text, logo, watermark, split panels"
+    },
+    "illustrious": {
+      "input": "tags",
+      "template": "cyrene, 1girl, solo, very long hair, pink hair, purple eyes, pointy ears, white hair flower, {composition}, {outfit}, {pose}, {environment}, {expression}, {lighting}, diamond-shaped pupils, silver leaf hairpin, anime coloring",
+      "negative": "lowres, blurry, bad anatomy, bad hands, extra digits, multiple views, text, signature, watermark"
+    }
+  },
+  "presets": {
+    "identity-portrait": {
+      "ratio": "1:1",
+      "fields": {
+        "composition": {"natural": "Front-facing head and shoulders portrait at eye level", "tags": "head and shoulders"},
+        "outfit": {"natural": "A plain pearl white blouse with a small rounded collar", "tags": "white shirt collar"},
+        "pose": {"natural": "Looking straight at the viewer with relaxed shoulders", "tags": "looking at viewer"},
+        "environment": {"natural": "Plain pale lavender background", "tags": "lavender background"},
+        "expression": {"natural": "A slight closed-mouth smile", "tags": "slight smile"},
+        "lighting": {"natural": "Diffuse daylight with small clear eye highlights", "tags": "soft light"}
+      }
+    },
+    "winter-cafe": {
+      "ratio": "9:16",
+      "fields": {
+        "composition": {"natural": "Front-facing three-quarter portrait, eye-level camera", "tags": "front view, knees up"},
+        "outfit": {"natural": "Cream-white knitted sweater, pastel pink scarf, elegant lavender pleated skirt", "tags": "cream sweater, pink scarf, lavender skirt"},
+        "pose": {"natural": "Sitting beside a window, holding a warm cup of coffee", "tags": "sitting, holding coffee"},
+        "environment": {"natural": "Cozy winter cafe, snow falling outside, warm wooden interior", "tags": "cafe, snowy window"},
+        "expression": {"natural": "Warm affectionate smile, gentle eye contact", "tags": "smile"},
+        "lighting": {"natural": "Soft winter daylight, warm interior reflections, delicate cinematic lighting", "tags": "soft daylight"}
+      }
+    },
+    "sports-track": {
+      "ratio": "9:16",
+      "fields": {
+        "composition": {"natural": "Full body view with both shoes in frame and space ahead of her stride", "tags": "full body"},
+        "outfit": {"natural": "A pastel pink track jacket over a white sports top, lavender running shorts and white sneakers", "tags": "pink track jacket, lavender shorts, white sneakers"},
+        "pose": {"natural": "Jogging at an easy pace with bent elbows and one foot off the ground", "tags": "jogging"},
+        "environment": {"natural": "An outdoor running track bordered by flowering cherry trees", "tags": "running track"},
+        "expression": {"natural": "A bright relaxed smile", "tags": "smile"},
+        "lighting": {"natural": "Spring sunlight catching the edge of her hair", "tags": "sunlight"}
+      }
+    },
+    "hanfu-garden": {
+      "ratio": "16:9",
+      "fields": {
+        "composition": {"natural": "Full body view with the entire hem visible and room for the garden on both sides", "tags": "full body"},
+        "outfit": {"natural": "Pink and white silk hanfu with wide sleeves and delicate floral embroidery", "tags": "pink and white hanfu, wide sleeves"},
+        "pose": {"natural": "Standing facing the viewer, holding a glowing paper lantern", "tags": "standing, facing viewer, holding lantern"},
+        "environment": {"natural": "A Chinese garden with a pavilion and flowering trees", "tags": "Chinese garden"},
+        "expression": {"natural": "A serene smile", "tags": "gentle smile"},
+        "lighting": {"natural": "Cool moonlight against warm lantern light", "tags": "moonlight"}
+      }
+    }
+  }
+}

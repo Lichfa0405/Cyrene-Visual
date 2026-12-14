@@ -4,22 +4,35 @@
 
 ## 快速开始
 
-1. 复制 [通用提示词](Prompts/universal_template.txt)。
-2. 从 [可变模块](Modules/README.md) 选择服装、表情、动作、环境、光影、构图，替换六个占位符。
-3. 在生图平台选择实际输出比例（手机 9:16，电脑 16:9）。
-4. 若平台支持独立负面提示词，使用 [Negative Prompt](Character/negative_prompt.txt)；若支持参考图，可添加有权使用的角色参考图。
+先按**实际生图模型和工作流**选提示词，不要把同一份长词贴到所有平台。这里适配的是提示词的表达方式，不是模型、角色知识或 LoRA 权重本身。
+
+```bash
+# 同一张「运动装全身」，输出两种适配版本（只需 Python 3，无网络调用）
+python3 Prompts/compile.py --profile managed --preset sports-track
+python3 Prompts/compile.py --profile illustrious --preset sports-track --format json
+```
+
+JSON 把正面词、可选负面词和画幅拆开。需要改衣服或场景时，按[适配说明](Docs/platform_compatibility.md)修改对应预设字段。输出比例仍以生图界面、API 参数或工作流节点为准。没有 Python 时，可直接复制[各模型的成品提示词](Prompts/examples.md)。
+
+## 如何选择
+
+| 你在用的模型 | 选这套 | 最重要的一点 |
+|---|---|---|
+| GPT Image、Gemini 生图等对话式服务 | `managed` | 写角色视觉锚点、画面要求和禁止项；支持时可传有权使用的参考图 |
+| FLUX 等自然语言模型／工作流 | `natural` | 用具体画面描述，不照搬标签权重或负面提示 |
+| Midjourney | `midjourney` | 短描述，画幅用实际支持的参数 |
+| 通用 SDXL | `sdxl` | 先用紧凑词；检查前端是否截断或分块 |
+| Illustrious-XL 等接受动漫标签的模型 | `illustrious`（相近模型先验证） | 把取景、身份、服装放前面；LoRA 触发词仅在该权重确实要求时用 |
 
 ## 资源
 
-- [完整设计指南](Docs/prompt-guide.md)
-- [人物核心提示词](Character/character_prompt.txt)
-- [冬日咖啡厅示例](Prompts/presets/winter-cafe.txt)
-- [平台适配说明](Docs/platform_compatibility.md)
-- [发展路线](ROADMAP.md)
+- [原版手动模板](Prompts/universal_template.txt)、[冬日咖啡厅原版](Prompts/presets/winter-cafe.txt)与[六类可变模块](Modules/README.md)保留，可作对照。
+- [平台适配与入口](Docs/platform_compatibility.md) · [人物核心提示词](Character/character_prompt.txt) · [原版提示词指南](Docs/prompt-guide.md)
+- [SDXL／Illustrious 与 LoRA 排查](Docs/sdxl-lora.md) · [跨模型验收与可复现记录](Docs/cross-model-benchmark.md) · [路线图](ROADMAP.md)
 
-## 状态
+## 状态与限制
 
-V1.0 文档框架。提示词从既有成品的视觉特征反向提炼，并非生成平台内部提示词的还原；跨模型效果、角色一致性和分辨率尚未系统实测。
+本版提供可复制、可生成的多套模型提示词。**有适配输出不等于已经实测画质相近。** 已有[一组单入口出图对照](Gallery/winter-cafe-smoke.md)，跨模型对照仍待补。 不同平台可能使用同一底层模型；同一家族出图、文件里残留的 C2PA 元数据、或单张精选图，都不能替代跨家族对照。提示词从成品的视觉特征提炼，不是原图的隐藏提示词，也不能填补训练集缺少全身、底模不认识角色、或 LoRA 开启后损害脸部细节的问题。
 
 ## 权利声明
 

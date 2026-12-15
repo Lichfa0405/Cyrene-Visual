@@ -30,6 +30,10 @@ JSON 把正面词、可选负面词和画幅拆开。需要改衣服或场景时
 - [平台适配与入口](Docs/platform_compatibility.md) · [人物核心提示词](Character/character_prompt.txt) · [原版提示词指南](Docs/prompt-guide.md)
 - [SDXL／Illustrious 与 LoRA 排查](Docs/sdxl-lora.md) · [跨模型验收与可复现记录](Docs/cross-model-benchmark.md) · [路线图](ROADMAP.md)
 
+## 实机验证任务
+
+- [ST-01：Illustrious 运动装全身与 LoRA 四组对照](Benchmarks/sports-track/README.md)，含 12 条预填实验记录，目前待实机执行。
+
 ## 状态与限制
 
 本版提供可复制、可生成的多套模型提示词。**有适配输出不等于已经实测画质相近。** 已有[一组单入口出图对照](Gallery/winter-cafe-smoke.md)，跨模型对照仍待补。 不同平台可能使用同一底层模型；同一家族出图、文件里残留的 C2PA 元数据、或单张精选图，都不能替代跨家族对照。提示词从成品的视觉特征提炼，不是原图的隐藏提示词，也不能填补训练集缺少全身、底模不认识角色、或 LoRA 开启后损害脸部细节的问题。

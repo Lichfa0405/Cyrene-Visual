@@ -29,7 +29,7 @@
   }
 
   function presetLabel(key) {
-    return ({ "identity-portrait":"角色标准肖像", "winter-cafe":"冬日咖啡厅", "sports-track":"樱花跑道运动装", "hanfu-garden":"汉服庭院" })[key] || key;
+    return ({ "identity-portrait":"角色标准肖像", "winter-cafe":"冬日咖啡厅", "sports-track":"樱花跑道运动装", "hanfu-garden":"汉服庭院", "uniform-pleated":"百褶裙制服测试" })[key] || key;
   }
 
   function loadPreset() {

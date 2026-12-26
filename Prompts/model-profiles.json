@@ -172,5 +172,51 @@
         }
       }
     }
+  },
+  "uniformStudy": {
+    "fields": {
+      "composition": {
+        "natural": "Eye-level portrait framed from the crown to just above the knees, natural adult proportions, an open relaxed shoulder line and a clearly visible face",
+        "tags": "adult woman, cowboy shot, eye level"
+      },
+      "outfit": {
+        "natural": "Ivory blouse, short lavender cardigan edged in navy, a small dusty rose ribbon and a dark plum pleated skirt with distinct folds",
+        "tags": "ivory blouse, lavender cardigan, rose bow, plum pleated skirt"
+      },
+      "expression": {
+        "natural": "She looks about twenty, with softly tapered cheeks, relaxed brows, bright violet eyes and a small warm smile",
+        "tags": "gentle smile"
+      },
+      "environment": {
+        "natural": "Sunlit academy courtyard with soft greenery and pale stone architecture",
+        "tags": "campus courtyard"
+      },
+      "lighting": {
+        "natural": "Soft morning light catches her lashes and the edges of her hair",
+        "tags": "morning light"
+      }
+    },
+    "poses": {
+      "strap": {
+        "label": "A · 站立扶包带",
+        "natural": "Standing upright, one hand holding her satchel strap, the other relaxed at her side",
+        "tags": "standing, holding bag strap"
+      },
+      "walk": {
+        "label": "B · 抱书侧行",
+        "natural": "Walking across the frame in profile, books tucked beneath one arm, the free arm swinging back, face turned slightly toward us",
+        "tags": "walking sideways, carrying books"
+      },
+      "read": {
+        "label": "C · 坐在石阶上翻书",
+        "natural": "Sitting upright on a stone step, one hand supporting an open book on her lap, the other lifting a page, eyes lowered to the page",
+        "tags": "sitting on steps, reading book"
+      },
+      "tie": {
+        "label": "D · 抬臂束发",
+        "natural": "Both elbows lifted out to the sides, hands gathering her hair into a low ponytail behind her neck, face unobstructed",
+        "tags": "arms up, tying hair"
+      }
+    }
   }
 }

@@ -11,6 +11,20 @@
       config = await response.json();
       $("profile").innerHTML = Object.keys(config.profiles).map(key => `<option value="${key}">${labels[key] || key}</option>`).join("");
       $("preset").innerHTML = Object.keys(config.presets).map(key => `<option value="${key}">${presetLabel(key)}</option>`).join("");
+      $("study").add(new Option("原基准 · 全身站姿", ""));
+      for (const [id, pose] of Object.entries(config.uniformStudy.poses)) {
+        $("study").add(new Option("膝上 " + pose.label, id));
+      }
+      $("study").addEventListener("change", () => {
+        if (activeStudy && $("study").value) {
+          const mode = config.profiles[$("profile").value].input;
+          activeStudy = $("study").value;
+          $("pose").value = config.uniformStudy.poses[activeStudy][mode];
+          render();
+        } else {
+          loadPreset();
+        }
+      });
       $("profile").value = "managed";
       $("preset").value = Object.keys(config.presets)[0];
       $("profile").addEventListener("change", loadPreset);
@@ -32,10 +46,19 @@
     return ({ "identity-portrait":"角色标准肖像", "winter-cafe":"冬日咖啡厅", "sports-track":"樱花跑道运动装", "hanfu-garden":"汉服庭院", "uniform-pleated":"百褶裙制服测试" })[key] || key;
   }
 
+  let activeStudy = "";
+
   function loadPreset() {
+    const uniform = $("preset").value === "uniform-pleated";
+    $("study-wrap").classList.toggle("hidden", !uniform);
+    if (!uniform) $("study").value = "";
+    activeStudy = $("study").value;
     const preset = config.presets[$("preset").value];
     const mode = config.profiles[$("profile").value].input;
-    fields.forEach(key => { $(key).value = preset.fields[key][mode]; });
+    const source = activeStudy
+      ? {...config.uniformStudy.fields, pose: config.uniformStudy.poses[activeStudy]}
+      : preset.fields;
+    fields.forEach(key => { $(key).value = source[key][mode]; });
     $("ratio").value = preset.ratio;
     render();
   }

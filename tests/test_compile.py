@@ -18,6 +18,18 @@ def run(profile, preset, *args):
 
 
 class CompilerTests(unittest.TestCase):
+    def test_uniform_study(self):
+        for profile in PROFILES:
+            outputs = set()
+            for pose in ("strap", "walk", "read", "tie"):
+                result = run(profile, "uniform-pleated", "--study", pose)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                prompt = json.loads(result.stdout)["positive"]
+                self.assertNotIn("loafers", prompt)
+                outputs.add(prompt)
+            self.assertEqual(len(outputs), 4)
+        self.assertNotEqual(run("managed", "winter-cafe", "--study", "walk").returncode, 0)
+
     def test_preset_profile_matrix(self):
         for profile in PROFILES:
             for preset in PRESETS:

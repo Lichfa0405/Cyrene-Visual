@@ -35,7 +35,7 @@ JSON 把正面词、可选负面词和画幅拆开。需要改衣服或场景时
 - [角色视觉标准与路线](Docs/character-fidelity-v1.2.md)：将脸部、神韵、配色和输出模式分开设计。
 - [可复制的自然语言候选词](Prompts/v1.2/candidates.md)：尚未替换 V1.1 默认词库。
 - [18 张盲测方案](Benchmarks/character-fidelity/README.md)：目前未运行。
-- [离线交互选择器设计](Docs/offline-selector-plan.md)：计划实现，无需 LLM 或 API，目前尚未开发。
+- [离线交互选择器设计](Docs/offline-selector-plan.md)：设计原则与数据源约定。\n- [GitHub Pages 提示词工坊](Docs/pages-prompt-studio.md)：网页结构、部署方式与验收清单。
 
 ## 实机验证任务
 

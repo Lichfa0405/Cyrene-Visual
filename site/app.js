@@ -3,7 +3,6 @@
   const fields = ["composition", "outfit", "pose", "environment", "expression", "lighting"];
   const labels = {managed:"对话式生图",natural:"自然语言模型",midjourney:"Midjourney",sdxl:"通用 SDXL",illustrious:"Illustrious-XL"};
   let config;
-  let currentPreset;
 
   async function init() {
     try {
@@ -14,7 +13,7 @@
       $("preset").innerHTML = Object.keys(config.presets).map(key => `<option value="${key}">${presetLabel(key)}</option>`).join("");
       $("profile").value = "managed";
       $("preset").value = Object.keys(config.presets)[0];
-      $("profile").addEventListener("change", render);
+      $("profile").addEventListener("change", loadPreset);
       $("preset").addEventListener("change", loadPreset);
       fields.forEach(key => $(key).addEventListener("input", render));
       $("ratio").addEventListener("change", render);
@@ -34,12 +33,10 @@
   }
 
   function loadPreset() {
-    currentPreset = config.presets[$("preset").value];
-    fields.forEach(key => {
-      const value = currentPreset.fields[key];
-      $(key).value = value[$("profile").value === "managed" || $("profile").value === "natural" ? "natural" : "tags"];
-    });
-    $("ratio").value = currentPreset.ratio;
+    const preset = config.presets[$("preset").value];
+    const mode = config.profiles[$("profile").value].input;
+    fields.forEach(key => { $(key).value = preset.fields[key][mode]; });
+    $("ratio").value = preset.ratio;
     render();
   }
 
@@ -47,20 +44,17 @@
     if (!config) return;
     const profileKey = $("profile").value;
     const profile = config.profiles[profileKey];
-    const isNatural = profile.input === "natural";
     const values = Object.fromEntries(fields.map(key => [key, $(key).value.trim()]));
     const ratio = $("ratio").value;
     const templateValues = {...values, ratio};
-    let positive = profile.template.replace(/\{(composition|outfit|pose|environment|expression|lighting|ratio)\}/g, (_, key) => templateValues[key] ?? "");
-    if (profileKey === "midjourney") positive = positive.replace(/--ar \{ratio\}/g, "--ar " + ratio);
+    const positive = profile.template.replace(/\{(composition|outfit|pose|environment|expression|lighting|ratio)\}/g, (_, key) => templateValues[key] ?? "");
     const trigger = $("trigger").value.trim();
-    if (trigger && ["sdxl","illustrious"].includes(profileKey)) positive = trigger + ", " + positive;
-    $("positive").value = positive.replace(/\s+/g," ").trim();
+    $("positive").value = ((trigger && ["sdxl","illustrious"].includes(profileKey)) ? trigger + ", " : "") + positive.replace(/\s+/g," ").trim();
     $("negative").value = profile.negative || "";
     $("negative-wrap").classList.toggle("hidden", !profile.negative);
     $("trigger-wrap").classList.toggle("hidden", !["sdxl","illustrious"].includes(profileKey));
     $("profile-tag").textContent = profileKey.toUpperCase();
-    $("status").textContent = isNatural ? "自然语言模式：建议使用完整句子描述画面。" : "标签模式：建议保持关键词简洁，并检查模型文本编码器的长度限制。";
+    $("status").textContent = profile.input === "natural" ? "自然语言模式：建议使用完整句子描述画面。" : "标签模式：建议保持关键词简洁，并检查模型文本编码器的长度限制。";
   }
 
   function fullConfig() {

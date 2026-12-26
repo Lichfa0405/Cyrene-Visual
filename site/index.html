@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#171323">
+  <meta name="description" content="Cyrene Visual Prompt Studio — 离线、跨模型的昔涟视觉提示词选择器。">
+  <title>Cyrene Visual · Prompt Studio</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark">✦</span><span>CYRENE <b>VISUAL</b></span></a>
+    <nav><a href="#studio">提示词工坊</a><a href="#guide">使用说明</a><a href="https://github.com/Lichfa0405/Cyrene-Visual" target="_blank" rel="noreferrer">GitHub ↗</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">OPEN-SOURCE PROMPT FRAMEWORK</div>
+      <h1>把脑海中的画面，<em>变成可用的提示词。</em></h1>
+      <p>为昔涟视觉创作准备的跨模型提示词工坊。选择场景、调整细节、切换模型，实时生成可复制的提示词。</p>
+      <a class="primary-link" href="#studio">开始创作 <span>↓</span></a>
+      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+    </section>
+
+    <section id="studio" class="studio-section">
+      <div class="section-heading"><div><div class="eyebrow">PROMPT BUILDER</div><h2>提示词工坊</h2></div><span class="offline-pill"><i></i> 本地生成 · 无 API</span></div>
+      <div class="studio-grid">
+        <section class="panel controls">
+          <div class="panel-title"><span>01 / 创作配置</span><span class="muted">按需调整</span></div>
+          <label>目标模型<select id="profile"></select></label>
+          <label>场景预设<select id="preset"></select></label>
+          <div class="field-grid">
+            <label>画面构图<input id="composition" autocomplete="off"></label>
+            <label>服装<input id="outfit" autocomplete="off"></label>
+            <label>动作姿态<input id="pose" autocomplete="off"></label>
+            <label>场景环境<input id="environment" autocomplete="off"></label>
+            <label>人物神情<input id="expression" autocomplete="off"></label>
+            <label>光线氛围<input id="lighting" autocomplete="off"></label>
+          </div>
+          <div class="control-row">
+            <label>画幅比例<select id="ratio">
+              <option>9:16</option><option>16:9</option><option>1:1</option><option>3:4</option><option>4:3</option><option>2:3</option>
+            </select></label>
+            <label id="trigger-wrap" class="hidden">LoRA 触发词<input id="trigger" placeholder="仅填写触发词，不填加载语法"></label>
+          </div>
+          <button id="reset" class="button secondary" type="button">恢复当前预设</button>
+        </section>
+        <section class="panel output">
+          <div class="panel-title"><span>02 / 生成结果</span><span id="profile-tag" class="tag">MANAGED</span></div>
+          <div class="output-label">正面提示词</div>
+          <textarea id="positive" spellcheck="false" readonly></textarea>
+          <div id="negative-wrap">
+            <div class="output-label">负面提示词 <span class="muted">（当前模型支持时使用）</span></div>
+            <textarea id="negative" spellcheck="false" readonly></textarea>
+          </div>
+          <div class="output-actions"><button id="copy-positive" class="button primary" type="button">复制正面提示词</button><button id="copy-all" class="button secondary" type="button">复制完整配置</button></div>
+          <p id="status" class="status" aria-live="polite">正在读取提示词配置…</p>
+        </section>
+      </div>
+      <p class="fine-print">提示词只负责表达画面要求，不会自动提供模型知识或 LoRA 能力。不同平台的模型、采样设置和参考图支持各不相同，实际效果仍需验证。</p>
+    </section>
+
+    <section id="guide" class="guide-section">
+      <div class="eyebrow">HOW TO USE</div><h2>三步完成你的提示词</h2>
+      <div class="steps">
+        <article><b>01</b><h3>选择模型</h3><p>先选择实际使用的生图平台或模型家族，工坊会切换对应的表达方式。</p></article>
+        <article><b>02</b><h3>调整画面</h3><p>选择一个场景预设，再修改服装、构图、动作、表情和光线。</p></article>
+        <article><b>03</b><h3>复制并验证</h3><p>复制生成结果到生图工具。SDXL／Illustrious 用户还应检查文本编码器的截断情况。</p></article>
+      </div>
+      <div class="notice"><strong>关于实验状态</strong><p>这里展示的是可编辑的提示词配置器，不代表不同模型已经取得相同画质。跨模型实测、角色一致性和 LoRA 影响请以仓库中的实验记录为准。</p></div>
+    </section>
+  </main>
+  <footer><span>CYRENE VISUAL · OPEN SOURCE</span><a href="https://github.com/Lichfa0405/Cyrene-Visual" target="_blank" rel="noreferrer">查看源代码 ↗</a><span>Made for visual exploration</span></footer>
+  <script src="./app.js" defer></script>
+</body>
+</html>

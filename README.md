@@ -30,6 +30,13 @@ JSON 把正面词、可选负面词和画幅拆开。需要改衣服或场景时
 - [平台适配与入口](Docs/platform_compatibility.md) · [人物核心提示词](Character/character_prompt.txt) · [原版提示词指南](Docs/prompt-guide.md)
 - [SDXL／Illustrious 与 LoRA 排查](Docs/sdxl-lora.md) · [跨模型验收与可复现记录](Docs/cross-model-benchmark.md) · [路线图](ROADMAP.md)
 
+## V1.2 实验分支 · 角色视觉一致性
+
+- [角色视觉标准与路线](Docs/character-fidelity-v1.2.md)：将脸部、神韵、配色和输出模式分开设计。
+- [可复制的自然语言候选词](Prompts/v1.2/candidates.md)：尚未替换 V1.1 默认词库。
+- [18 张盲测方案](Benchmarks/character-fidelity/README.md)：目前未运行。
+- [离线交互选择器设计](Docs/offline-selector-plan.md)：计划实现，无需 LLM 或 API，目前尚未开发。
+
 ## 实机验证任务
 
 - [ST-01：Illustrious 运动装全身与 LoRA 四组对照](Benchmarks/sports-track/README.md)，含 12 条预填实验记录，目前待实机执行。

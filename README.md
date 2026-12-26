@@ -37,7 +37,7 @@ JSON 把正面词、可选负面词和画幅拆开。需要改衣服或场景时
 - [18 张盲测方案](Benchmarks/character-fidelity/README.md)：目前未运行。
 - [离线交互选择器设计](Docs/offline-selector-plan.md)：设计原则与数据源约定。\n- [GitHub Pages 提示词工坊](Docs/pages-prompt-studio.md)：网页结构、部署方式与验收清单。
 
-## 实机验证任务
+## 第一套人工基准\n\n- [百褶裙制服基准测试](Benchmarks/uniform-pleated/README.md)：固定同一套昔涟制服、姿态、场景和画幅，跨模型生成后由用户盲评；目前仅冻结基准，尚未生成测试图。\n\n## 实机验证任务
 
 - [ST-01：Illustrious 运动装全身与 LoRA 四组对照](Benchmarks/sports-track/README.md)，含 12 条预填实验记录，目前待实机执行。
 

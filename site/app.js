@@ -32,7 +32,19 @@
       fields.forEach(key => $(key).addEventListener("input", render));
       $("ratio").addEventListener("change", render);
       $("trigger").addEventListener("input", render);
-      $("reset").addEventListener("click", loadPreset);
+      for (const [key, style] of Object.entries(config.styles)) {
+        const label = document.createElement("label");
+        const box = document.createElement("input");
+        box.type = "checkbox";
+        box.id = "style-" + key;
+        box.addEventListener("change", render);
+        label.append(box, style.label);
+        $("styles").append(label);
+      }
+      $("reset").addEventListener("click", () => {
+        for (const key of Object.keys(config.styles)) $("style-" + key).checked = false;
+        loadPreset();
+      });
       $("copy-positive").addEventListener("click", () => copy($("positive").value));
       $("copy-all").addEventListener("click", () => copy(fullConfig()));
       loadPreset();
@@ -69,6 +81,11 @@
     const profile = config.profiles[profileKey];
     const values = Object.fromEntries(fields.map(key => [key, $(key).value.trim()]));
     const ratio = $("ratio").value;
+    for (const [key, style] of Object.entries(config.styles)) {
+      if ($("style-" + key).checked) {
+        values.lighting += (profile.input === "natural" ? ". " : ", ") + style[profile.input];
+      }
+    }
     const templateValues = {...values, ratio};
     const positive = profile.template.replace(/\{(composition|outfit|pose|environment|expression|lighting|ratio)\}/g, (_, key) => templateValues[key] ?? "");
     const trigger = $("trigger").value.trim();

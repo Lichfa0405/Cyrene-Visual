@@ -218,5 +218,27 @@
         "tags": "arms up, tying hair"
       }
     }
+  },
+  "styles": {
+    "face": {
+      "label": "柔和面部",
+      "natural": "Use a fine tapered jaw contour, translucent peach blush and a tiny reflected accent on the nose",
+      "tags": "soft blush"
+    },
+    "eyes": {
+      "label": "通透眼眸",
+      "natural": "Paint tapered upper lashes and translucent irises grading from deep violet above to luminous lilac below, with a tiny sharp catchlight",
+      "tags": "gradient irises, catchlights"
+    },
+    "hair": {
+      "label": "层次发丝",
+      "natural": "Break broad locks into fine wisps curling along the cheeks and a few loose filaments at the silhouette",
+      "tags": "wispy sidelocks"
+    },
+    "light": {
+      "label": "透发逆光",
+      "natural": "Let backlight shine through the hair tips with a thin rose rim, preserving soft facial midtones and crisp eyes",
+      "tags": "rim light"
+    }
   }
 }

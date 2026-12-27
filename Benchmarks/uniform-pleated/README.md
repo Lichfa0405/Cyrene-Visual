@@ -119,3 +119,16 @@ python3 Prompts/compile.py --preset uniform-pleated --profile managed --study wa
 先比 A/B。固定同一模型版本、9:16、参考图设置和可用的种子，每组保留首张。不能锁种子时注明，换动作的效果需多轮确认。标签模型先检查分词长度。
 
 每张复制一份记录模板，用相同的新 pair_id，arm 填 knee-strap 等组名。分别记下脸是否像昔涟、是否像二十岁左右的年轻成人、动作是否自然且可辨、裙褶是否可见。若两张仍回到同一种姿势，在 user_comment 写明重复点。构图按头顶至膝上评，鞋袜不参与评分。单独汇总，不与全身基准比较总分。
+
+## 9. D 组绘画细节对照
+
+在工坊选择「膝上 D · 抬臂束发」。绘画细节默认全关，切换模型或动作时保留勾选，恢复当前预设会清空。四项依次是柔和面部、通透眼眸、层次发丝和透发逆光。标签模式采用短词，仍需核对两个分词器。命令行可重复传入不同的 --style。
+
+```bash
+python3 Prompts/compile.py --preset uniform-pleated --study tie
+python3 Prompts/compile.py --preset uniform-pleated --study tie --style face --style eyes --style hair --style light
+```
+
+首轮观察（待人工验收）：用以上 managed 输出各加 ` Vertical 9:16.`，未传参考图，未锁种子，每组一张。两张都做出束发动作，四项全开图的脸侧碎发和轮廓亮边较突出。无法由此判断单个开关的效果。两张都出现短袖，原词 short cardigan 未限定袖长。
+
+下一轮保持 D0 全关，只给第二条测试输入追加 `--overrides Benchmarks/uniform-pleated/long-sleeves.json`。网页可把文件中的 natural 内容贴进服装栏。看两侧袖口是否到腕部、衣摆是否到腰，分开记录。若要单测眼神，再固定衣服，仅切换 eyes。

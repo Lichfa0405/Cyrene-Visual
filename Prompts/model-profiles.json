@@ -30,46 +30,244 @@
     "identity-portrait": {
       "ratio": "1:1",
       "fields": {
-        "composition": {"natural": "Front-facing head and shoulders portrait at eye level", "tags": "head and shoulders"},
-        "outfit": {"natural": "A plain pearl white blouse with a small rounded collar", "tags": "white shirt collar"},
-        "pose": {"natural": "Looking straight at the viewer with relaxed shoulders", "tags": "looking at viewer"},
-        "environment": {"natural": "Plain pale lavender background", "tags": "lavender background"},
-        "expression": {"natural": "A slight closed-mouth smile", "tags": "slight smile"},
-        "lighting": {"natural": "Diffuse daylight with small clear eye highlights", "tags": "soft light"}
+        "composition": {
+          "natural": "Front-facing head and shoulders portrait at eye level",
+          "tags": "head and shoulders"
+        },
+        "outfit": {
+          "natural": "A plain pearl white blouse with a small rounded collar",
+          "tags": "white shirt collar"
+        },
+        "pose": {
+          "natural": "Looking straight at the viewer with relaxed shoulders",
+          "tags": "looking at viewer"
+        },
+        "environment": {
+          "natural": "Plain pale lavender background",
+          "tags": "lavender background"
+        },
+        "expression": {
+          "natural": "A slight closed-mouth smile",
+          "tags": "slight smile"
+        },
+        "lighting": {
+          "natural": "Diffuse daylight with small clear eye highlights",
+          "tags": "soft light"
+        }
       }
     },
     "winter-cafe": {
       "ratio": "9:16",
       "fields": {
-        "composition": {"natural": "Front-facing three-quarter portrait, eye-level camera", "tags": "front view, knees up"},
-        "outfit": {"natural": "Cream-white knitted sweater, pastel pink scarf, elegant lavender pleated skirt", "tags": "cream sweater, pink scarf, lavender skirt"},
-        "pose": {"natural": "Sitting beside a window, holding a warm cup of coffee", "tags": "sitting, holding coffee"},
-        "environment": {"natural": "Cozy winter cafe, snow falling outside, warm wooden interior", "tags": "cafe, snowy window"},
-        "expression": {"natural": "Warm affectionate smile, gentle eye contact", "tags": "smile"},
-        "lighting": {"natural": "Soft winter daylight, warm interior reflections, delicate cinematic lighting", "tags": "soft daylight"}
+        "composition": {
+          "natural": "Front-facing three-quarter portrait, eye-level camera",
+          "tags": "front view, knees up"
+        },
+        "outfit": {
+          "natural": "Cream-white knitted sweater, pastel pink scarf, elegant lavender pleated skirt",
+          "tags": "cream sweater, pink scarf, lavender skirt"
+        },
+        "pose": {
+          "natural": "Sitting beside a window, holding a warm cup of coffee",
+          "tags": "sitting, holding coffee"
+        },
+        "environment": {
+          "natural": "Cozy winter cafe, snow falling outside, warm wooden interior",
+          "tags": "cafe, snowy window"
+        },
+        "expression": {
+          "natural": "Warm affectionate smile, gentle eye contact",
+          "tags": "smile"
+        },
+        "lighting": {
+          "natural": "Soft winter daylight, warm interior reflections, delicate cinematic lighting",
+          "tags": "soft daylight"
+        }
       }
     },
     "sports-track": {
       "ratio": "9:16",
       "fields": {
-        "composition": {"natural": "Full body view with both shoes in frame and space ahead of her stride", "tags": "full body"},
-        "outfit": {"natural": "A pastel pink track jacket over a white sports top, lavender running shorts and white sneakers", "tags": "pink track jacket, lavender shorts, white sneakers"},
-        "pose": {"natural": "Jogging at an easy pace with bent elbows and one foot off the ground", "tags": "jogging"},
-        "environment": {"natural": "An outdoor running track bordered by flowering cherry trees", "tags": "running track"},
-        "expression": {"natural": "A bright relaxed smile", "tags": "smile"},
-        "lighting": {"natural": "Spring sunlight catching the edge of her hair", "tags": "sunlight"}
+        "composition": {
+          "natural": "Full body view with both shoes in frame and space ahead of her stride",
+          "tags": "full body"
+        },
+        "outfit": {
+          "natural": "A pastel pink track jacket over a white sports top, lavender running shorts and white sneakers",
+          "tags": "pink track jacket, lavender shorts, white sneakers"
+        },
+        "pose": {
+          "natural": "Jogging at an easy pace with bent elbows and one foot off the ground",
+          "tags": "jogging"
+        },
+        "environment": {
+          "natural": "An outdoor running track bordered by flowering cherry trees",
+          "tags": "running track"
+        },
+        "expression": {
+          "natural": "A bright relaxed smile",
+          "tags": "smile"
+        },
+        "lighting": {
+          "natural": "Spring sunlight catching the edge of her hair",
+          "tags": "sunlight"
+        }
       }
     },
     "hanfu-garden": {
       "ratio": "16:9",
       "fields": {
-        "composition": {"natural": "Full body view with the entire hem visible and room for the garden on both sides", "tags": "full body"},
-        "outfit": {"natural": "Pink and white silk hanfu with wide sleeves and delicate floral embroidery", "tags": "pink and white hanfu, wide sleeves"},
-        "pose": {"natural": "Standing facing the viewer, holding a glowing paper lantern", "tags": "standing, facing viewer, holding lantern"},
-        "environment": {"natural": "A Chinese garden with a pavilion and flowering trees", "tags": "Chinese garden"},
-        "expression": {"natural": "A serene smile", "tags": "gentle smile"},
-        "lighting": {"natural": "Cool moonlight against warm lantern light", "tags": "moonlight"}
+        "composition": {
+          "natural": "Full body view with the entire hem visible and room for the garden on both sides",
+          "tags": "full body"
+        },
+        "outfit": {
+          "natural": "Pink and white silk hanfu with wide sleeves and delicate floral embroidery",
+          "tags": "pink and white hanfu, wide sleeves"
+        },
+        "pose": {
+          "natural": "Standing facing the viewer, holding a glowing paper lantern",
+          "tags": "standing, facing viewer, holding lantern"
+        },
+        "environment": {
+          "natural": "A Chinese garden with a pavilion and flowering trees",
+          "tags": "Chinese garden"
+        },
+        "expression": {
+          "natural": "A serene smile",
+          "tags": "gentle smile"
+        },
+        "lighting": {
+          "natural": "Cool moonlight against warm lantern light",
+          "tags": "moonlight"
+        }
       }
+    },
+    "uniform-pleated": {
+      "ratio": "9:16",
+      "fields": {
+        "composition": {
+          "natural": "Full-body three-quarter view, eye-level camera, natural 50mm perspective, her entire figure from head to shoes visible with comfortable space above her head and below her shoes",
+          "tags": "full body, three-quarter view, eye-level, 50mm perspective, head-to-toe, entire shoes visible"
+        },
+        "outfit": {
+          "natural": "A coordinated everyday academy uniform: a softly tailored ivory blouse, a muted lavender short cardigan with subtle navy piping, a small dusty-rose ribbon at the collar, a deep plum-navy high-waisted pleated skirt with clearly separated even pleats, neat white knee socks and simple dark loafers. Keep the palette restrained and harmonious; the pink ribbon is a small accent, not a dominant color",
+          "tags": "ivory blouse, lavender cardigan, navy piping, dusty rose ribbon, dark plum pleated skirt, white knee socks, dark loafers"
+        },
+        "pose": {
+          "natural": "Standing in a relaxed natural pose, one hand lightly holding the strap of a simple school satchel while the other rests naturally by her side; shoulders relaxed, weight balanced, hands clearly visible and anatomically natural",
+          "tags": "relaxed standing, holding satchel strap, natural hands, balanced posture"
+        },
+        "environment": {
+          "natural": "A quiet sunlit academy courtyard with soft greenery and pale stone architecture, gently blurred in the background so the character and uniform remain the clear focus",
+          "tags": "sunlit academy courtyard, soft greenery, pale stone architecture, quiet background"
+        },
+        "expression": {
+          "natural": "A youthful, gentle and lively expression, clear violet eyes meeting the viewer, a small spontaneous smile and relaxed brows; warm and approachable rather than mature, seductive, aloof or overly posed",
+          "tags": "youthful gentle expression, lively violet eyes, small natural smile, relaxed brows"
+        },
+        "lighting": {
+          "natural": "Soft late-morning daylight with delicate highlights in her pink hair and eyes, balanced neutral-white illumination on the ivory blouse, and subtle lavender reflections in the fabric folds",
+          "tags": "soft late-morning daylight, clear eye highlights, balanced white light, subtle lavender bounce light"
+        }
+      }
+    },
+    "uniform-tie-d2": {
+      "ratio": "9:16",
+      "fields": {
+        "composition": {
+          "natural": "A luminous Japanese anime key visual at eye level, cropped just above the knees. Keep both elbows inside the frame, a natural adult figure and the face in sharpest focus",
+          "tags": "adult woman, cowboy shot"
+        },
+        "outfit": {
+          "natural": "A waist-length lilac cable-knit cardigan with long loose sleeves and ribbed cuffs touching both wrists, narrow navy edging, ivory blouse, a generous violet tartan bow with a faceted diamond brooch, matching deep purple plaid pleated skirt. Show the fine checks turning with each pleat",
+          "tags": "lavender cardigan, long sleeves, plaid bow, plaid pleated skirt"
+        },
+        "pose": {
+          "natural": "Both elbows open sideways as her hands gather her long hair at the nape. The thick loose tail spills forward over one shoulder. Her head tips a little to one side as she catches your eye mid-motion",
+          "tags": "arms up, tying hair"
+        },
+        "environment": {
+          "natural": "Softly defocused cherry blossoms in a spring campus courtyard, a distant clock tower and a few drifting petals",
+          "tags": "cherry blossoms"
+        },
+        "expression": {
+          "natural": "A young adult around twenty with a softly rounded cheek line, short lower face and a small gently curved chin. Wide-set luminous orchid eyes, airy curved upper lashes, softly open lower lids, lavender to rose iris gradients and tiny white glints. A barely uneven closed smile, warm with a hint of mischief. Keep the nose a fleck of light and lips a fine pink stroke. Avoid a long pointed jaw, heavy makeup or a sultry squint",
+          "tags": "gentle smile"
+        },
+        "lighting": {
+          "natural": "High-key pink and lilac spring sunlight. Clear cherry-pink hair with white flower clusters and violet ribbons at both temples, loose S-shaped wisps brushing her cheeks. Sunlight passes through the fine strands like stained glass. Pale cool violet reflected light fills the shadows. Use delicate colored contours, luminous watercolor edges and crisp fabric stitches, no gray cast or heavy black outlines",
+          "tags": "pink rim light"
+        }
+      }
+    }
+  },
+  "uniformStudy": {
+    "fields": {
+      "composition": {
+        "natural": "Eye-level portrait framed from the crown to just above the knees, natural adult proportions, an open relaxed shoulder line and a clearly visible face",
+        "tags": "adult woman, cowboy shot, eye level"
+      },
+      "outfit": {
+        "natural": "Ivory blouse, short lavender cardigan edged in navy, a small dusty rose ribbon and a dark plum pleated skirt with distinct folds",
+        "tags": "ivory blouse, lavender cardigan, rose bow, plum pleated skirt"
+      },
+      "expression": {
+        "natural": "She looks about twenty, with softly tapered cheeks, relaxed brows, bright violet eyes and a small warm smile",
+        "tags": "gentle smile"
+      },
+      "environment": {
+        "natural": "Sunlit academy courtyard with soft greenery and pale stone architecture",
+        "tags": "campus courtyard"
+      },
+      "lighting": {
+        "natural": "Soft morning light catches her lashes and the edges of her hair",
+        "tags": "morning light"
+      }
+    },
+    "poses": {
+      "strap": {
+        "label": "A · 站立扶包带",
+        "natural": "Standing upright, one hand holding her satchel strap, the other relaxed at her side",
+        "tags": "standing, holding bag strap"
+      },
+      "walk": {
+        "label": "B · 抱书侧行",
+        "natural": "Walking across the frame in profile, books tucked beneath one arm, the free arm swinging back, face turned slightly toward us",
+        "tags": "walking sideways, carrying books"
+      },
+      "read": {
+        "label": "C · 坐在石阶上翻书",
+        "natural": "Sitting upright on a stone step, one hand supporting an open book on her lap, the other lifting a page, eyes lowered to the page",
+        "tags": "sitting on steps, reading book"
+      },
+      "tie": {
+        "label": "D · 抬臂束发",
+        "natural": "Both elbows lifted out to the sides, hands gathering her hair into a low ponytail behind her neck, face unobstructed",
+        "tags": "arms up, tying hair"
+      }
+    }
+  },
+  "styles": {
+    "face": {
+      "label": "柔和面部",
+      "natural": "Use a fine tapered jaw contour, translucent peach blush and a tiny reflected accent on the nose",
+      "tags": "soft blush"
+    },
+    "eyes": {
+      "label": "通透眼眸",
+      "natural": "Paint tapered upper lashes and translucent irises grading from deep violet above to luminous lilac below, with a tiny sharp catchlight",
+      "tags": "gradient irises, catchlights"
+    },
+    "hair": {
+      "label": "层次发丝",
+      "natural": "Break broad locks into fine wisps curling along the cheeks and a few loose filaments at the silhouette",
+      "tags": "wispy sidelocks"
+    },
+    "light": {
+      "label": "透发逆光",
+      "natural": "Let backlight shine through the hair tips with a thin rose rim, preserving soft facial midtones and crisp eyes",
+      "tags": "rim light"
     }
   }
 }

@@ -58,9 +58,19 @@ def render(config, args):
     if not RATIO.fullmatch(ratio):
         raise ValueError("--ratio expects positive integers W:H, e.g. 9:16")
     fields = preset["fields"].copy()
+    if args.study:
+        if args.preset != "uniform-pleated":
+            raise ValueError("--study requires --preset uniform-pleated")
+        study = config["uniformStudy"]
+        fields.update(study["fields"])
+        fields["pose"] = study["poses"][args.study]
     if args.overrides is not None:
         fields.update(overrides(args.overrides))
     values = {key: field[profile["input"]] for key, field in fields.items()}
+    separator = ". " if profile["input"] == "natural" else ", "
+    for key, style in config["styles"].items():
+        if key in args.style:
+            values["lighting"] += separator + style[profile["input"]]
     positive = profile["template"].format(ratio=ratio, **values)
     if args.trigger is not None:
         if args.profile not in COMPACT:
@@ -84,6 +94,10 @@ def main():
         config = read_json(CONFIG)
         parser.add_argument("--profile", choices=config["profiles"], default="managed")
         parser.add_argument("--preset", choices=config["presets"], default="sports-track")
+        parser.add_argument("--study", choices=config["uniformStudy"]["poses"],
+                            help="Uniform knee-up study, applied before overrides")
+        parser.add_argument("--style", choices=config["styles"], action="append",
+                            default=[], help="Repeat to combine drawing details")
         parser.add_argument("--ratio", help="W:H metadata; only Midjourney appends --ar")
         parser.add_argument("--trigger", help="SDXL / Illustrious LoRA trigger words only")
         parser.add_argument("--overrides", type=Path,
@@ -94,7 +108,7 @@ def main():
         result = render(config, args)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         parser.error(str(exc))
-    if args.profile in COMPACT and (args.trigger or args.overrides):
+    if args.profile in COMPACT and (args.trigger or args.overrides or args.study or args.style):
         print("Custom text: recheck both CLIP tokenizers before rendering.", file=sys.stderr)
     if args.format == "json":
         print(json.dumps(result, ensure_ascii=False, indent=2))

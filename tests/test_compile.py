@@ -8,7 +8,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 CLI = ROOT / 'Prompts' / 'compile.py'
 PROFILES = ('managed', 'natural', 'midjourney', 'sdxl', 'illustrious')
-PRESETS = ('identity-portrait', 'sports-track', 'winter-cafe', 'hanfu-garden')
+PRESETS = ('identity-portrait', 'sports-track', 'winter-cafe', 'hanfu-garden', 'uniform-pleated', 'uniform-tie-d2')
 
 
 def run(profile, preset, *args):
@@ -18,6 +18,30 @@ def run(profile, preset, *args):
 
 
 class CompilerTests(unittest.TestCase):
+    def test_styles(self):
+        for profile in PROFILES:
+            def prompt(*flags):
+                result = run(profile, "uniform-pleated", "--study", "tie", *flags)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return json.loads(result.stdout)["positive"]
+            both = prompt("--style", "eyes", "--style", "face")
+            self.assertNotEqual(both, prompt())
+            self.assertEqual(both, prompt("--style", "face", "--style", "eyes", "--style", "face"))
+            if profile == "midjourney":
+                self.assertTrue(both.endswith("--ar 9:16"))
+
+    def test_uniform_study(self):
+        for profile in PROFILES:
+            outputs = set()
+            for pose in ("strap", "walk", "read", "tie"):
+                result = run(profile, "uniform-pleated", "--study", pose)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                prompt = json.loads(result.stdout)["positive"]
+                self.assertNotIn("loafers", prompt)
+                outputs.add(prompt)
+            self.assertEqual(len(outputs), 4)
+        self.assertNotEqual(run("managed", "winter-cafe", "--study", "walk").returncode, 0)
+
     def test_preset_profile_matrix(self):
         for profile in PROFILES:
             for preset in PRESETS:

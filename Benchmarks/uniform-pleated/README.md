@@ -132,3 +132,14 @@ python3 Prompts/compile.py --preset uniform-pleated --study tie --style face --s
 首轮观察（待人工验收）：用以上 managed 输出各加 ` Vertical 9:16.`，未传参考图，未锁种子，每组一张。两张都做出束发动作，四项全开图的脸侧碎发和轮廓亮边较突出。无法由此判断单个开关的效果。两张都出现短袖，原词 short cardigan 未限定袖长。
 
 下一轮保持 D0 全关，只给第二条测试输入追加 `--overrides Benchmarks/uniform-pleated/long-sleeves.json`。网页可把文件中的 natural 内容贴进服装栏。看两侧袖口是否到腕部、衣摆是否到腰，分开记录。若要单测眼神，再固定衣服，仅切换 eyes。
+
+## 10. D2 / D3 纯文字候选
+
+D0、D1 的整体画质未获认可。保留原词做对照。工坊选择「D2 · 樱光束发（试验）」，关闭四项绘画细节。D3 只替换人物神情，使用 [d3-eyes.json](d3-eyes.json) 的 natural 或 tags 字段。
+
+```bash
+python3 Prompts/compile.py --preset uniform-tie-d2
+python3 Prompts/compile.py --preset uniform-tie-d2 --overrides Benchmarks/uniform-pleated/d3-eyes.json
+```
+
+本轮使用 managed，各追加 ` Vertical 9:16.`，无参考图，未锁种子，各一张。D2 同时调整了衣料、色彩、场景和脸型，不能归因于单个改动。两张均出现长袖针织和格纹裙，双肘均被部分裁掉。D3 眼睛较开、微露齿。神态和整体画质待人工验收。标签版未做出图或长度验证。

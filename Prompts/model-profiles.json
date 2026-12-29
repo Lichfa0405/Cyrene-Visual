@@ -171,6 +171,35 @@
           "tags": "soft late-morning daylight, clear eye highlights, balanced white light, subtle lavender bounce light"
         }
       }
+    },
+    "uniform-tie-d2": {
+      "ratio": "9:16",
+      "fields": {
+        "composition": {
+          "natural": "A luminous Japanese anime key visual at eye level, cropped just above the knees. Keep both elbows inside the frame, a natural adult figure and the face in sharpest focus",
+          "tags": "adult woman, cowboy shot"
+        },
+        "outfit": {
+          "natural": "A waist-length lilac cable-knit cardigan with long loose sleeves and ribbed cuffs touching both wrists, narrow navy edging, ivory blouse, a generous violet tartan bow with a faceted diamond brooch, matching deep purple plaid pleated skirt. Show the fine checks turning with each pleat",
+          "tags": "lavender cardigan, long sleeves, plaid bow, plaid pleated skirt"
+        },
+        "pose": {
+          "natural": "Both elbows open sideways as her hands gather her long hair at the nape. The thick loose tail spills forward over one shoulder. Her head tips a little to one side as she catches your eye mid-motion",
+          "tags": "arms up, tying hair"
+        },
+        "environment": {
+          "natural": "Softly defocused cherry blossoms in a spring campus courtyard, a distant clock tower and a few drifting petals",
+          "tags": "cherry blossoms"
+        },
+        "expression": {
+          "natural": "A young adult around twenty with a softly rounded cheek line, short lower face and a small gently curved chin. Wide-set luminous orchid eyes, airy curved upper lashes, softly open lower lids, lavender to rose iris gradients and tiny white glints. A barely uneven closed smile, warm with a hint of mischief. Keep the nose a fleck of light and lips a fine pink stroke. Avoid a long pointed jaw, heavy makeup or a sultry squint",
+          "tags": "gentle smile"
+        },
+        "lighting": {
+          "natural": "High-key pink and lilac spring sunlight. Clear cherry-pink hair with white flower clusters and violet ribbons at both temples, loose S-shaped wisps brushing her cheeks. Sunlight passes through the fine strands like stained glass. Pale cool violet reflected light fills the shadows. Use delicate colored contours, luminous watercolor edges and crisp fabric stitches, no gray cast or heavy black outlines",
+          "tags": "pink rim light"
+        }
+      }
     }
   },
   "uniformStudy": {

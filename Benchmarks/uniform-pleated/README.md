@@ -143,3 +143,13 @@ python3 Prompts/compile.py --preset uniform-tie-d2 --overrides Benchmarks/unifor
 ```
 
 本轮使用 managed，各追加 ` Vertical 9:16.`，无参考图，未锁种子，各一张。D2 同时调整了衣料、色彩、场景和脸型，不能归因于单个改动。两张均出现长袖针织和格纹裙，双肘均被部分裁掉。D3 眼睛较开、微露齿。神态和整体画质待人工验收。标签版未做出图或长度验证。
+
+## 11. D4 束发构图
+
+人工反馈：D2 面部温柔，作为神态参考。D3 活泼但略显刻意。D4 从 D2 出发，只更换构图。网页选择 D2，关闭绘画细节，将 [d4-frame.json](d4-frame.json) 对应模式的文字填入画面构图。
+
+```bash
+python3 Prompts/compile.py --preset uniform-tie-d2 --overrides Benchmarks/uniform-pleated/d4-frame.json
+```
+
+managed 输出追加 ` Vertical 9:16.`，无参考图，未锁种子。首张两肘完整入画，但左右余量小于预期，头顶发丝贴边。神态待评，不以单张判断稳定性。
